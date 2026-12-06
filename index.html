@@ -1,196 +1,347 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090d0b">
+<meta name="theme-color" content="#080c0a">
 <title>CALIX — Train. Progress. Evolve.</title>
 <style>
-:root{--bg:#080c0a;--panel:#101713;--panel2:#151e18;--line:#26352b;--text:#eff8f0;--muted:#91a396;--accent:#8cf06a;--accent2:#b5ff92;--danger:#ff7777;--shadow:0 18px 50px #0008}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#1d3a24 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
-button,input{font:inherit}button{cursor:pointer}.hidden{display:none!important}
-.shell{max-width:1120px;margin:auto;padding:22px 20px 100px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}
-.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border:1px solid #8cf06a88;border-radius:13px;display:grid;place-items:center;color:var(--accent);font-weight:900;font-size:21px;box-shadow:0 0 25px #8cf06a22}.brand strong{letter-spacing:3px;font-size:20px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px}
-.top-actions{display:flex;align-items:center;gap:10px}.pill{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:999px;padding:8px 12px;font-size:12px}
-.iconbtn,.btn{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:10px 14px;border-radius:12px}.btn.primary{background:var(--accent);border-color:var(--accent);color:#081007;font-weight:800}.btn:hover,.iconbtn:hover{border-color:var(--accent)}
-.hero{display:flex;justify-content:space-between;align-items:end;gap:20px;margin:22px 0 24px}.eyebrow{color:var(--accent);font-size:11px;letter-spacing:2px;font-weight:800}.hero h1{font-size:clamp(28px,5vw,43px);line-height:1.1;margin:7px 0}.hero p{color:var(--muted);margin:0}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:15px}.card{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:19px;padding:19px;box-shadow:var(--shadow);min-width:0}.welcome{grid-column:span 8;min-height:210px;position:relative;overflow:hidden}.welcome:after{content:"C";position:absolute;right:18px;bottom:-72px;font-size:260px;font-weight:900;color:#8cf06a0b;pointer-events:none}.welcome h2{font-size:25px;margin:9px 0}.welcome p{color:var(--muted);max-width:440px}.stats{grid-column:span 4;display:grid;grid-template-columns:1fr 1fr;gap:12px}.stat{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:15px}.stat b{font-size:27px;display:block;margin-top:8px}.stat span{font-size:12px;color:var(--muted)}.section-head{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;margin:14px 0 0}.section-head h3{margin:0;font-size:17px}.tile{grid-column:span 4;min-height:150px;transition:.2s}.tile:hover{transform:translateY(-3px);border-color:#8cf06a88}.tile .symbol{font-size:22px;color:var(--accent)}.tile h3{margin:12px 0 4px}.tile p{color:var(--muted);font-size:13px;margin:0}.progressbar{height:7px;background:#29352c;border-radius:99px;overflow:hidden;margin-top:15px}.progressbar i{display:block;width:0;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:99px;transition:width .4s}
-.nav{position:fixed;z-index:5;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:5px;padding:7px;background:#101713ed;border:1px solid var(--line);border-radius:18px;backdrop-filter:blur(16px);box-shadow:var(--shadow);max-width:calc(100vw - 24px)}
-.nav button{background:transparent;border:0;color:var(--muted);padding:10px 15px;border-radius:12px;font-size:12px}.nav button.active{background:#8cf06a19;color:var(--accent)}
-.page{display:none}.page.active{display:block}.page-card{grid-column:1/-1}.muted{color:var(--muted)}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:12px;color:var(--muted)}input,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:11px;background:#080e0a;color:var(--text);outline:none}input:focus,select:focus{border-color:var(--accent)}.form{max-width:420px;margin:8vh auto}.form h1{margin:5px 0}.notice{font-size:12px;color:var(--muted);margin-top:12px}.list{display:grid;gap:9px;margin-top:14px}.listitem{display:flex;justify-content:space-between;gap:12px;padding:13px;border:1px solid var(--line);border-radius:12px;background:#0b110d}.toast{position:fixed;top:18px;left:50%;transform:translateX(-50%);background:var(--accent);color:#071006;padding:10px 16px;border-radius:99px;font-weight:700;z-index:20;box-shadow:var(--shadow)}
-body[data-theme="blue"]{--accent:#73c7ff;--accent2:#a4ddff;--line:#263746}
-body[data-theme="purple"]{--accent:#c59aff;--accent2:#e0c5ff;--line:#382b49}
-body[data-theme="orange"]{--accent:#ffb45e;--accent2:#ffda9e;--line:#463526}
-
-.ai-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:20px 0}
-.ai-action{background:#0b110d;border:1px solid var(--line);border-radius:13px;padding:13px;text-align:left;color:var(--text);min-height:84px}
-.ai-action:hover{border-color:var(--accent);background:#132018}
-.ai-action b{display:block;font-size:13px}.ai-action small{display:block;color:var(--muted);font-size:11px;margin-top:6px;line-height:1.4}
-.ai-chat{display:grid;gap:12px;max-height:440px;overflow:auto;padding:12px 2px;margin:12px 0}
-.ai-empty{text-align:center;padding:34px 12px;color:var(--muted)}
-.ai-empty b{display:block;color:var(--text);margin-top:12px}
-.ai-orb{margin:auto;width:52px;height:52px;border-radius:17px;display:grid;place-items:center;color:var(--accent);font-size:24px;border:1px solid #8cf06a66;box-shadow:0 0 32px #8cf06a22}
-.ai-message{max-width:92%;padding:13px 15px;border:1px solid var(--line);border-radius:15px;background:#0b110d;white-space:pre-wrap;overflow-wrap:anywhere}
-.ai-message.user{justify-self:end;background:#17241a;border-color:#8cf06a55}
-.ai-message.assistant{justify-self:start}
-.ai-message .who{font-size:10px;letter-spacing:1px;color:var(--accent);font-weight:800;margin-bottom:6px}
-.ai-compose{display:flex;gap:10px;align-items:end}
-.ai-compose textarea{flex:1;resize:vertical;min-height:48px;max-height:150px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#080e0a;color:var(--text);font:inherit}
-.ai-compose textarea:focus{outline:none;border-color:var(--accent)}
-.ai-history-item{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#0b110d;border:1px solid var(--line);color:var(--text);border-radius:12px;padding:12px}
-.ai-history-item:hover{border-color:var(--accent)}
-.ai-history-item span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
-@media(max-width:760px){.ai-actions{grid-template-columns:repeat(2,minmax(0,1fr))}.ai-compose{align-items:stretch;flex-direction:column}.ai-compose button{width:100%}}
-@media(max-width:430px){.ai-actions{grid-template-columns:1fr 1fr}.ai-action{padding:10px;min-height:90px}}
-
-@media(max-width:760px){.welcome{grid-column:1/-1}.stats{grid-column:1/-1}.tile{grid-column:span 6}.hero{align-items:start;flex-direction:column}.nav{width:calc(100vw - 20px);justify-content:space-around}.nav button{padding:10px 8px;flex:1}.shell{padding:17px 14px 100px}}
-@media(max-width:430px){.tile{grid-column:1/-1}.top .pill{display:none}.card{padding:16px}}
+:root{--bg:#080c0a;--panel:#101713;--panel2:#151e18;--line:#26352b;--text:#eff8f0;--muted:#91a396;--accent:#8cf06a}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 80% -10%,#1d3a24,transparent 38%),var(--bg);color:var(--text);font:15px/1.5 system-ui,sans-serif;min-height:100vh}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+.shell{max-width:1100px;margin:auto;padding:20px 16px 100px}
+.card{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:25px}
+.logo{width:43px;height:43px;border:1px solid var(--accent);border-radius:13px;display:grid;place-items:center;color:var(--accent);font-size:23px;font-weight:900}
+.brand strong{letter-spacing:3px;font-size:21px}
+.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px}
+h1{font-size:clamp(27px,5vw,40px);margin:5px 0}
+h2,h3{margin:5px 0 12px}
+p{color:var(--muted)}
+.eyebrow{color:var(--accent);font-size:11px;letter-spacing:2px;font-weight:800}
+button,.btn{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:11px 14px;border-radius:11px}
+button:hover{border-color:var(--accent)}
+.primary{background:var(--accent);color:#071006;border-color:var(--accent);font-weight:800}
+input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:11px;background:#080e0a;color:var(--text);margin:5px 0 13px}
+label{font-size:12px;color:var(--muted)}
+.form{max-width:420px;margin:8vh auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px}
+.stat{background:#0b110d;border:1px solid var(--line);padding:15px;border-radius:13px}
+.stat b{display:block;font-size:27px;color:var(--accent)}
+.tile{text-align:left;min-height:125px}
+.tile b{display:block;font-size:17px;margin-bottom:5px}
+.page{display:none}
+.page.active{display:block}
+.nav{position:fixed;z-index:5;bottom:10px;left:50%;transform:translateX(-50%);display:flex;gap:4px;padding:6px;background:#101713ed;border:1px solid var(--line);border-radius:16px;max-width:calc(100vw - 12px);overflow-x:auto}
+.nav button{white-space:nowrap;padding:10px;font-size:12px;background:transparent;border:0;color:var(--muted)}
+.nav button.active{color:var(--accent);background:#8cf06a19}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.list{display:grid;gap:9px;margin-top:12px}
+.item{padding:12px;background:#0b110d;border:1px solid var(--line);border-radius:12px}
+.bar{height:7px;background:#29352c;border-radius:20px;overflow:hidden;margin:10px 0}
+.bar i{display:block;height:100%;background:var(--accent);width:0}
+.chat{display:grid;gap:10px;max-height:400px;overflow:auto;margin:15px 0}
+.message{padding:12px 14px;border:1px solid var(--line);border-radius:13px;white-space:pre-wrap;overflow-wrap:anywhere;max-width:95%}
+.message.user{justify-self:end;background:#17241a}
+.message.ai{justify-self:start;background:#0b110d}
+.actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:15px 0}
+.actions button{text-align:left;min-height:75px}
+.toast{position:fixed;top:15px;left:50%;transform:translateX(-50%);background:var(--accent);color:#071006;padding:10px 16px;border-radius:30px;z-index:20;font-weight:bold}
+@media(min-width:700px){.actions{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
-<body data-theme="green">
-<div id="toast" class="toast hidden" role="status"></div>
+<body>
+<div id="toast" class="toast hidden"></div>
+
 <section id="auth" class="shell">
-  <div class="form card">
-    <div class="brand"><div class="logo">C</div><div><strong>CALIX</strong><small>TRAIN. PROGRESS. EVOLVE.</small></div></div>
-    <div style="margin-top:28px"><div class="eyebrow">TU CENTRO DE ENTRENAMIENTO</div><h1 id="authTitle">Crea tu perfil</h1><p class="muted">Tus rutinas y estadísticas se guardan en este dispositivo.</p></div>
-    <form id="authForm">
-      <div class="field"><label for="username">Nombre de usuario</label><input id="username" autocomplete="username" required minlength="3" maxlength="24" placeholder="Ej. calix_user"></div>
-      <div class="field"><label for="password">Contraseña</label><input id="password" type="password" autocomplete="new-password" required minlength="6" placeholder="Mínimo 6 caracteres"></div>
-      <button class="btn primary" style="width:100%;margin-top:8px" id="authSubmit">Crear perfil</button>
-    </form>
-    <p class="notice" id="authSwitch">¿Ya tienes perfil? <a href="#" id="toggleAuth" style="color:var(--accent)">Inicia sesión</a></p>
-    <p class="notice">CALIX funciona localmente. Si borras los datos del navegador sin exportar un respaldo, podrías perder tu información.</p>
-  </div>
+ <div class="form card">
+  <div class="brand"><div class="logo">C</div><div><strong>CALIX</strong><small>TRAIN. PROGRESS. EVOLVE.</small></div></div>
+  <div class="eyebrow">TU CENTRO DE ENTRENAMIENTO</div>
+  <h1 id="authTitle">Crea tu perfil</h1>
+  <p>Tus registros se guardan en este dispositivo.</p>
+  <form id="authForm">
+   <label>Nombre de usuario</label>
+   <input id="username" required minlength="3" maxlength="24" placeholder="Tu usuario">
+   <label>Contraseña</label>
+   <input id="password" type="password" required minlength="6" placeholder="Mínimo 6 caracteres">
+   <button class="primary" style="width:100%" id="authSubmit">Crear perfil</button>
+  </form>
+  <p><a href="#" id="toggleAuth" style="color:var(--accent)">¿Ya tienes perfil? Inicia sesión</a></p>
+  <small class="muted">Perfil local: no es una cuenta segura ni se sincroniza entre dispositivos. Exporta tus datos para respaldarlos.</small>
+ </div>
 </section>
+
 <main id="app" class="shell hidden">
-  <header class="top">
-    <div class="brand"><div class="logo">C</div><div><strong>CALIX</strong><small>TRAIN. PROGRESS. EVOLVE.</small></div></div>
-    <div class="top-actions"><span class="pill" id="userPill">ATLETA</span><button class="iconbtn" id="settingsQuick" aria-label="Configuración">⚙</button></div>
-  </header>
-  <section id="home" class="page active">
-    <div class="hero"><div><div class="eyebrow">PANEL DE CONTROL / 01</div><h1>Hola, <span id="helloName">atleta</span>.</h1><p>Tu progreso se construye sesión a sesión.</p></div><span class="pill" id="today"></span></div>
-    <div class="grid">
-      <article class="card welcome"><div class="eyebrow">ESTADO DEL SISTEMA</div><h2>¿Listo para entrenar?</h2><p>Registra tus sesiones, conserva tus récords y avanza a tu propio ritmo. La constancia también incluye descansar.</p><button class="btn primary" data-go="train">Abrir entrenamiento ↗</button></article>
-      <div class="stats">
-        <div class="stat"><span>SESIONES</span><b id="sessionsStat">0</b></div>
-        <div class="stat"><span>REPETICIONES</span><b id="repsStat">0</b></div>
-        <div class="stat"><span>RÉCORD PERSONAL</span><b id="recordStat">0</b></div>
-        <div class="stat"><span>RACHA</span><b id="streakStat">0 d</b></div>
-      </div>
-      <div class="section-head"><h3>Módulos CALIX</h3><span class="muted" style="font-size:12px">ACCESO RÁPIDO</span></div>
-      <article class="card tile" data-go="train"><div class="symbol">◈</div><h3>Workout</h3><p>Registra ejercicios y sesiones.</p></article>
-      <article class="card tile" data-go="progress"><div class="symbol">⌁</div><h3>Progress</h3><p>Consulta tu actividad acumulada.</p></article>
-      <article class="card tile" data-go="skills"><div class="symbol">✧</div><h3>Skills</h3><p>Organiza tus objetivos técnicos.</p></article>
-    </div>
-  </section>
-  <section id="train" class="page"><div class="hero"><div><div class="eyebrow">MÓDULO / 02</div><h1>Workout</h1><p>Registra una sesión de forma sencilla.</p></div></div><div class="grid"><div class="card page-card">
-    <form id="workoutForm"><div class="field"><label>Ejercicio</label><select id="exercise"><option>Flexiones</option><option>Sentadillas</option><option>Abdominales</option><option>Plancha</option><option>Dominadas</option><option>Fondos</option><option>Handstand practice</option><option>L-sit practice</option><option>Otro</option></select></div>
-    <div class="field"><label>Repeticiones (o segundos si es una posición)</label><input id="reps" type="number" min="1" max="9999" required placeholder="Ej. 12"></div>
-    <div class="field"><label>Series</label><input id="sets" type="number" min="1" max="30" value="3" required></div>
-    <button class="btn primary">Guardar sesión</button></form>
-    <div class="row" style="margin-top:24px"><h3>Actividad reciente</h3><span class="muted" id="workoutCount">0 registros</span></div><div class="list" id="workoutList"><p class="muted">Todavía no hay sesiones registradas.</p></div>
-  </div></div></section>
-  <section id="progress" class="page"><div class="hero"><div><div class="eyebrow">MÓDULO / 03</div><h1>Progress</h1><p>Datos registrados en tu perfil local.</p></div></div><div class="grid"><div class="card page-card"><h3>Resumen de actividad</h3><div class="stats" style="margin-top:14px"><div class="stat"><span>SESIONES</span><b id="pSessions">0</b></div><div class="stat"><span>REPETICIONES TOTALES</span><b id="pReps">0</b></div></div><h3 style="margin-top:24px">Últimos registros</h3><div class="list" id="progressList"></div></div></div></section>
-  <section id="skills" class="page"><div class="hero"><div><div class="eyebrow">MÓDULO / 04</div><h1>Skills</h1><p>Define objetivos y registra tu avance con paciencia.</p></div></div><div class="grid" id="skillsGrid"></div></section>
+ <header class="row">
+  <div class="brand"><div class="logo">C</div><div><strong>CALIX</strong><small>TRAIN. PROGRESS. EVOLVE.</small></div></div>
+  <span id="userPill" class="eyebrow"></span>
+ </header>
 
-  <section id="ai" class="page">
-    <div class="hero">
-      <div><div class="eyebrow">INTELLIGENCE SYSTEM / 06</div><h1>CALIX AI</h1><p>Tu asistente de entrenamiento, conectado de forma segura.</p></div>
-      <span class="pill" id="aiStatus">COMPROBANDO CONEXIÓN…</span>
-    </div>
-    <div class="grid">
-      <div class="card page-card">
-        <div class="row" style="flex-wrap:wrap">
-          <div><div class="eyebrow">ASISTENTE PERSONAL</div><h3 style="margin:5px 0">¿Qué trabajamos hoy?</h3><p class="muted" style="margin:0">Elige una función o escribe tu consulta.</p></div>
-          <button class="btn" id="clearAI">Nueva conversación</button>
-        </div>
-        <div class="ai-actions" id="aiActions">
-          <button class="ai-action" data-action="routine"><b>＋ Generador de rutinas</b><small>Crea una sesión equilibrada y segura.</small></button>
-          <button class="ai-action" data-action="progress"><b>⌁ Analizador de progreso</b><small>Interpreta tus registros locales.</small></button>
-          <button class="ai-action" data-action="coach"><b>✦ Entrenador inteligente</b><small>Consejos claros para tu siguiente paso.</small></button>
-          <button class="ai-action" data-action="skills"><b>◇ Analizador de habilidades</b><small>Revisa tus objetivos técnicos.</small></button>
-          <button class="ai-action" data-action="recovery"><b>☾ Recovery AI</b><small>Descanso y recuperación responsable.</small></button>
-          <button class="ai-action" data-action="recommend"><b>✧ Recomendaciones</b><small>Ideas de ejercicios según tu registro.</small></button>
-        </div>
-        <div class="ai-chat" id="aiChat" aria-live="polite">
-          <div class="ai-empty" id="aiEmpty"><div class="ai-orb">✦</div><b>CALIX AI está listo</b><p>Escribe un mensaje o selecciona una herramienta para comenzar.</p></div>
-        </div>
-        <form id="aiForm" class="ai-compose">
-          <textarea id="aiInput" rows="2" maxlength="1800" placeholder="Escribe aquí… (solo texto)" required></textarea>
-          <button class="btn primary" id="aiSend" type="submit">Enviar ↗</button>
-        </form>
-        <p class="notice">La IA puede equivocarse. No entrenes con dolor ni fuerces habilidades difíciles; prioriza técnica, descanso y supervisión de un adulto o entrenador.</p>
-      </div>
-      <div class="card page-card">
-        <div class="row"><div><h3 style="margin:0">Historial de conversaciones</h3><p class="muted" style="margin:4px 0 0">Guardado en este dispositivo.</p></div><span class="pill" id="aiHistoryCount">0</span></div>
-        <div class="list" id="aiHistoryList"><p class="muted">Aún no hay conversaciones.</p></div>
-      </div>
-    </div>
-  </section>
+ <section id="home" class="page active">
+  <div class="card">
+   <div class="eyebrow">PANEL DE CONTROL / 01</div>
+   <h1>Hola, <span id="helloName">atleta</span>.</h1>
+   <p>Tu progreso se construye sesión a sesión.</p>
+   <button class="primary" data-go="train">Abrir entrenamiento ↗</button>
+  </div>
+  <div class="grid">
+   <div class="stat">SESIONES<b id="sessionsStat">0</b></div>
+   <div class="stat">REPETICIONES<b id="repsStat">0</b></div>
+   <div class="stat">RÉCORD<b id="recordStat">0</b></div>
+  </div>
+  <h3 style="margin-top:24px">Módulos CALIX</h3>
+  <div class="grid">
+   <button class="card tile" data-go="train">◈ <b>Workout</b><small>Registra tus sesiones.</small></button>
+   <button class="card tile" data-go="progress">⌁ <b>Progress</b><small>Consulta tus avances.</small></button>
+   <button class="card tile" data-go="skills">✧ <b>Skills</b><small>Organiza tus habilidades.</small></button>
+   <button class="card tile" data-go="ai">✦ <b>CALIX AI</b><small>Tu asistente inteligente.</small></button>
+  </div>
+ </section>
 
-  <section id="settings" class="page"><div class="hero"><div><div class="eyebrow">SISTEMA / 05</div><h1>Configuración</h1><p>Personaliza tu experiencia CALIX.</p></div></div><div class="grid"><div class="card page-card">
-    <h3>Apariencia</h3><div class="field"><label>Tema de color</label><select id="theme"><option value="green">Verde neón</option><option value="blue">Azul tecnológico</option><option value="purple">Violeta</option><option value="orange">Ámbar</option></select></div>
-    <div class="row" style="flex-wrap:wrap;margin-top:20px"><div><h3>Notificaciones</h3><p class="muted">Solicita permiso solo si quieres recordatorios.</p></div><button class="btn" id="notifyBtn">Activar</button></div>
-    <div class="row" style="flex-wrap:wrap;margin-top:22px"><div><h3>Respaldo de datos</h3><p class="muted">Exporta o restaura tu información.</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="exportBtn">Exportar JSON</button><label class="btn" for="importFile">Importar JSON</label><input class="hidden" id="importFile" type="file" accept="application/json"></div></div>
-    <div style="margin-top:24px"><h3>CALIX AI · Personalidad</h3><p class="muted">Personaliza cómo te responde el asistente.</p>
-      <div class="field"><label for="aiPersonality">Estilo de respuesta</label><select id="aiPersonality"><option value="equilibrada">Equilibrada</option><option value="motivadora">Motivadora</option><option value="directa">Directa y breve</option><option value="tecnica">Técnica y detallada</option><option value="custom">Personalizada</option></select></div>
-      <div class="field"><label for="aiCustom">Describe el estilo personalizado (opcional)</label><input id="aiCustom" maxlength="240" placeholder="Ej. explica simple, con pasos y ejemplos"></div>
-      <p class="notice">La clave de Groq nunca se configura aquí. Se guarda únicamente en el servidor.</p>
-    </div>
-    <hr style="border:0;border-top:1px solid var(--line);margin:24px 0"><div class="row"><span class="muted" id="profileLabel"></span><button class="btn" id="logoutBtn">Cerrar sesión</button></div>
-  </div></div></section>
+ <section id="train" class="page">
+  <div class="eyebrow">MÓDULO / 02</div><h1>Workout</h1>
+  <div class="card">
+   <form id="workoutForm">
+    <label>Ejercicio</label>
+    <select id="exercise">
+     <option>Flexiones</option><option>Sentadillas</option><option>Abdominales</option><option>Plancha</option><option>Dominadas</option><option>Fondos</option><option>Handstand practice</option><option>L-sit practice</option><option>Otro</option>
+    </select>
+    <label>Repeticiones o segundos</label>
+    <input id="reps" type="number" min="1" max="9999" required placeholder="Ej. 12">
+    <label>Series</label>
+    <input id="sets" type="number" min="1" max="30" value="3" required>
+    <button class="primary">Guardar sesión</button>
+   </form>
+  </div>
+  <div class="card"><h3>Actividad reciente</h3><div id="workoutList" class="list"></div></div>
+ </section>
+
+ <section id="progress" class="page">
+  <div class="eyebrow">MÓDULO / 03</div><h1>Progress</h1>
+  <div class="grid">
+   <div class="stat">SESIONES<b id="pSessions">0</b></div>
+   <div class="stat">REPETICIONES TOTALES<b id="pReps">0</b></div>
+  </div>
+  <div class="card"><h3>Historial</h3><div id="progressList" class="list"></div></div>
+ </section>
+
+ <section id="skills" class="page">
+  <div class="eyebrow">MÓDULO / 04</div><h1>Skills</h1>
+  <div class="card">
+   <label>Habilidad</label>
+   <select id="skillName"><option>Handstand</option><option>L-sit</option><option>Elbow lever</option><option>Planche</option><option>Front lever</option><option>Muscle-up</option><option>Otra</option></select>
+   <label>Estado o avance (descripción breve)</label>
+   <input id="skillValue" maxlength="100" placeholder="Ej. Practicando tuck">
+   <button class="primary" id="saveSkill">Guardar habilidad</button>
+  </div>
+  <div class="card"><h3>Mis habilidades</h3><div id="skillsList" class="list"></div></div>
+ </section>
+
+ <section id="ai" class="page">
+  <div class="eyebrow">INTELLIGENCE SYSTEM / 06</div>
+  <h1>CALIX AI</h1>
+  <div class="card">
+   <div class="row"><h3>Asistente personal</h3><span id="aiStatus" class="eyebrow">Comprobando...</span></div>
+   <p>Elige una función o escribe tu consulta.</p>
+   <div class="actions">
+    <button data-action="routine">＋ Generador de rutinas</button>
+    <button data-action="progress">⌁ Analizador de progreso</button>
+    <button data-action="coach">✦ Entrenador inteligente</button>
+    <button data-action="skills">◇ Analizador de habilidades</button>
+    <button data-action="recovery">☾ Recovery AI</button>
+    <button data-action="recommend">✧ Recomendaciones</button>
+   </div>
+   <div id="aiChat" class="chat"><p>CALIX AI está listo. Escribe un mensaje para comenzar.</p></div>
+   <form id="aiForm">
+    <textarea id="aiInput" rows="3" maxlength="1800" placeholder="Escribe aquí..." required></textarea>
+    <button class="primary" id="aiSend">Enviar ↗</button>
+   </form>
+   <button id="clearAI" style="margin-top:10px">Nueva conversación</button>
+   <p><small>La IA puede equivocarse. Prioriza técnica, descanso y supervisión de un adulto o entrenador. No entrenes con dolor.</small></p>
+  </div>
+  <div class="card"><h3>Historial de conversaciones</h3><div id="aiHistoryList" class="list"></div></div>
+ </section>
+
+ <section id="settings" class="page">
+  <div class="eyebrow">SISTEMA / 05</div><h1>Configuración</h1>
+  <div class="card">
+   <label>Tema</label>
+   <select id="theme"><option value="green">Verde neón</option><option value="blue">Azul</option><option value="purple">Violeta</option><option value="orange">Ámbar</option></select>
+   <label>Personalidad de CALIX AI</label>
+   <select id="personality"><option value="equilibrada">Equilibrada</option><option value="motivadora">Motivadora</option><option value="directa">Directa y breve</option><option value="tecnica">Técnica y detallada</option></select>
+   <label>Estilo personalizado</label>
+   <input id="customStyle" maxlength="240" placeholder="Ej. Explica simple y con ejemplos">
+   <button class="primary" id="saveSettings">Guardar configuración</button>
+  </div>
+  <div class="card">
+   <h3>Respaldo de datos</h3>
+   <button id="exportBtn">Exportar JSON</button>
+   <label class="btn" for="importFile">Importar JSON</label>
+   <input id="importFile" type="file" accept="application/json">
+  </div>
+  <div class="card">
+   <button id="logoutBtn">Cerrar sesión</button>
+  </div>
+ </section>
 </main>
-<nav id="nav" class="nav hidden" aria-label="Navegación principal"><button class="active" data-page="home">⌂ Inicio</button><button data-page="train">＋ Train</button><button data-page="progress">⌁ Progreso</button><button data-page="skills">✧ Skills</button><button data-page="ai">✦ CALIX AI</button><button data-page="settings">⚙ Ajustes</button></nav>
+
+<nav id="nav" class="nav hidden">
+ <button class="active" data-page="home">⌂ Inicio</button>
+ <button data-page="train">＋ Train</button>
+ <button data-page="progress">⌁ Progreso</button>
+ <button data-page="skills">✧ Skills</button>
+ <button data-page="ai">✦ CALIX AI</button>
+ <button data-page="settings">⚙ Ajustes</button>
+</nav>
+
 <script>
-const DB='calix_local_v1', SESSION='calix_session_v1';
-let mode='register', current=null, data=null;
+const DB='calix_local_v2',SESSION='calix_session_v2';
 const $=id=>document.getElementById(id);
-const readDB=()=>{try{return JSON.parse(localStorage.getItem(DB)||'{}')}catch{return {}}};
-const saveDB=db=>localStorage.setItem(DB,JSON.stringify(db));
-function toast(msg){$('toast').textContent=msg;$('toast').classList.remove('hidden');setTimeout(()=>$('toast').classList.add('hidden'),2300)}
-async function hash(text){const bytes=new TextEncoder().encode(text);const digest=await crypto.subtle.digest('SHA-256',bytes);return [...new Uint8Array(digest)].map(b=>b.toString(16).padStart(2,'0')).join('')}
-function switchMode(){mode=mode==='register'?'login':'register';$('authTitle').textContent=mode==='register'?'Crea tu perfil':'Inicia sesión';$('authSubmit').textContent=mode==='register'?'Crear perfil':'Entrar';$('password').autocomplete=mode==='register'?'new-password':'current-password';$('authSwitch').innerHTML=mode==='register'?'¿Ya tienes perfil? <a href="#" id="toggleAuth" style="color:var(--accent)">Inicia sesión</a>':'¿Eres nuevo? <a href="#" id="toggleAuth" style="color:var(--accent)">Crea un perfil</a>';$('toggleAuth').onclick=e=>{e.preventDefault();switchMode()}}
-$('toggleAuth').onclick=e=>{e.preventDefault();switchMode()};
-$('authForm').onsubmit=async e=>{e.preventDefault();const name=$('username').value.trim(),pass=$('password').value;if(!/^[\p{L}\p{N}_-]{3,24}$/u.test(name)){toast('Usa 3–24 letras, números, _ o -');return}if(pass.length<6){toast('La contraseña debe tener al menos 6 caracteres');return}const db=readDB(),key=name.toLowerCase(),digest=await hash(pass);if(mode==='register'){if(db[key]){toast('Ese usuario ya existe');return}db[key]={name,hash:digest,workouts:[],theme:'green',skills:{},aiHistory:[],aiPersonality:'equilibrada',aiCustom:''};saveDB(db);login(key)}else{if(!db[key]||db[key].hash!==digest){toast('Usuario o contraseña incorrectos');return}login(key)}};
-function login(key){current=key;sessionStorage.setItem(SESSION,key);loadUser();$('auth').classList.add('hidden');$('app').classList.remove('hidden');$('nav').classList.remove('hidden');render();toast('Bienvenido a CALIX')}
-function loadUser(){data=readDB()[current]}
-function persist(){const db=readDB();db[current]=data;saveDB(db)}
-function logout(){$('app').classList.add('hidden');$('nav').classList.add('hidden');$('auth').classList.remove('hidden');$('password').value='';sessionStorage.removeItem(SESSION);current=null;data=null}
-$('logoutBtn').onclick=logout;$('settingsQuick').onclick=()=>go('settings');
-function go(page){if(page==='ai'){renderAIHistory();checkAIHealth()}document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===page));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));}
-document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>go(b.dataset.page));document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
-function render(){if(!data)return;document.body.dataset.theme=data.theme||'green';$('theme').value=data.theme||'green';$('aiPersonality').value=data.aiPersonality||'equilibrada';$('aiCustom').value=data.aiCustom||'';$('helloName').textContent=data.name;$('userPill').textContent=data.name.toUpperCase();$('profileLabel').textContent='PERFIL LOCAL · '+data.name;$('today').textContent=new Intl.DateTimeFormat('es-MX',{dateStyle:'full'}).format(new Date());const w=data.workouts||[],total=w.reduce((s,x)=>s+x.reps*x.sets,0),record=w.reduce((m,x)=>Math.max(m,x.reps),0);$('sessionsStat').textContent=w.length;$('repsStat').textContent=total;$('recordStat').textContent=record;$('streakStat').textContent=streak(w)+' d';$('pSessions').textContent=w.length;$('pReps').textContent=total;$('workoutCount').textContent=w.length+' registros';const rows=w.slice(-6).reverse().map(x=>`<div class="listitem"><div><b>${escapeHTML(x.exercise)}</b><div class="muted" style="font-size:12px">${new Date(x.date).toLocaleString('es-MX')}</div></div><span>${x.sets} × ${x.reps}</span></div>`).join('')||'<p class="muted">Todavía no hay sesiones registradas.</p>';$('workoutList').innerHTML=rows;$('progressList').innerHTML=rows;$('skillsGrid').innerHTML=['Handstand','L-sit','Elbow lever','Front lever','Planche'].map((s,i)=>`<article class="card tile"><div class="symbol">✧ 0${i+1}</div><h3>${s}</h3><p>Objetivo técnico personal</p><div class="progressbar"><i style="width:${Number(data.skills[s]||0)}%"></i></div><div class="row" style="margin-top:10px"><span class="muted">${data.skills[s]||0}% registrado</span><button class="btn" data-skill="${s}">Actualizar</button></div></article>`).join('');document.querySelectorAll('[data-skill]').forEach(b=>b.onclick=()=>{const v=prompt('Progreso orientativo para '+b.dataset.skill+' (0 a 100). No es una medida de capacidad física:');if(v!==null&&Number.isFinite(+v)&&+v>=0&&+v<=100){data.skills[b.dataset.skill]=Math.round(+v);persist();render()}})}
-function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function streak(w){const days=new Set(w.map(x=>new Date(x.date).toDateString()));let n=0,d=new Date();while(days.has(d.toDateString())){n++;d.setDate(d.getDate()-1)}return n}
-$('workoutForm').onsubmit=e=>{e.preventDefault();const reps=+$('reps').value,sets=+$('sets').value;if(reps<1||sets<1)return;data.workouts.push({exercise:$('exercise').value,reps,sets,date:new Date().toISOString()});persist();render();$('reps').value='';toast('Sesión guardada')};
-$('theme').onchange=e=>{data.theme=e.target.value;persist();render();toast('Tema actualizado')};
-$('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify({format:'CALIX_BACKUP',version:1,exportedAt:new Date().toISOString(),user:data},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='calix-respaldo.json';a.click();URL.revokeObjectURL(a.href);toast('Respaldo exportado')};
-$('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const obj=JSON.parse(await f.text());if(obj.format!=='CALIX_BACKUP'||!obj.user||!Array.isArray(obj.user.workouts))throw Error();if(!confirm('Esto reemplazará los datos del perfil actual. ¿Continuar?'))return;const db=readDB();obj.user.name=data.name;obj.user.hash=data.hash;db[current]=obj.user;saveDB(db);loadUser();render();toast('Respaldo restaurado')}catch{toast('Archivo de respaldo no válido')}e.target.value=''};
-$('notifyBtn').onclick=async()=>{if(!('Notification'in window)){toast('Este navegador no admite notificaciones');return}const p=await Notification.requestPermission();toast(p==='granted'?'Permiso activado':'Permiso no concedido')};
+let current=null,data=null,mode='register',messages=[];
 
-// CALIX AI — el navegador solo llama al backend propio; nunca recibe la clave Groq.
-const AI_API='/api/chat';
-let activeAIConversation=null;
-function ensureAI(){if(!Array.isArray(data.aiHistory))data.aiHistory=[];if(!data.aiPersonality)data.aiPersonality='equilibrada';}
-function aiConversation(){ensureAI();if(!activeAIConversation){activeAIConversation={id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),title:'Nueva conversación',messages:[],updatedAt:new Date().toISOString()};data.aiHistory.unshift(activeAIConversation);data.aiHistory=data.aiHistory.slice(0,30);persist()}return activeAIConversation}
-function renderAIChat(){const chat=$('aiChat');chat.innerHTML='';const c=activeAIConversation;if(!c||!c.messages.length){chat.innerHTML='<div class="ai-empty"><div class="ai-orb">✦</div><b>CALIX AI está listo</b><p>Escribe un mensaje o selecciona una herramienta para comenzar.</p></div>';return}for(const m of c.messages){const el=document.createElement('div');el.className='ai-message '+(m.role==='user'?'user':'assistant');const who=document.createElement('div');who.className='who';who.textContent=m.role==='user'?'TÚ':'CALIX AI';const body=document.createElement('div');body.textContent=m.content;el.append(who,body);chat.append(el)}chat.scrollTop=chat.scrollHeight}
-function renderAIHistory(){ensureAI();$('aiHistoryCount').textContent=data.aiHistory.length;const list=$('aiHistoryList');list.innerHTML='';if(!data.aiHistory.length){list.innerHTML='<p class="muted">Aún no hay conversaciones.</p>';return}for(const c of data.aiHistory){const b=document.createElement('button');b.className='ai-history-item';const s=document.createElement('span');s.textContent=c.title||'Conversación';const d=document.createElement('small');d.className='muted';d.textContent=new Date(c.updatedAt).toLocaleDateString('es-MX');b.append(s,d);b.onclick=()=>{activeAIConversation=c;renderAIChat()};list.append(b)}}
-async function checkAIHealth(){try{const r=await fetch('/api/health');const j=await r.json();$('aiStatus').textContent=j.configured?'GROQ · CONECTADO':'SERVIDOR SIN API KEY';}catch{$('aiStatus').textContent='SERVIDOR NO DISPONIBLE'}}
-function aiContext(){return {profile:{name:data.name,workouts:(data.workouts||[]).slice(-30),skills:data.skills||{}},personality:data.aiPersonality||'equilibrada',customStyle:data.aiCustom||''}}
-const actionPrompts={
- routine:'Genera una rutina sencilla, equilibrada y apropiada para mi nivel con calentamiento, parte principal, descansos y vuelta a la calma. No propongas retos extremos ni entrenar hasta el fallo.',
- progress:'Analiza mis registros locales. Señala tendencias útiles, reconoce que los datos son limitados y dame uno o dos pasos realistas. No juzgues mi cuerpo.',
- coach:'Actúa como entrenador inteligente: revisa mi contexto y dame el siguiente paso técnico más sensato, con una explicación breve y señales para detenerme.',
- skills:'Analiza mis habilidades registradas. Explica qué progresión básica y segura podría practicar, qué requisitos técnicos observar y cuándo conviene pedir supervisión.',
- recovery:'Ayúdame a planear recuperación general: descanso, sueño, hidratación y movimiento suave. No diagnostiques ni recomiendes entrenar si hay dolor.',
- recommend:'Recomiéndame ejercicios apropiados según mis registros y objetivos. Incluye variedad, técnica y descansos; evita sobrecargar los mismos músculos.'
+function toast(t){$('toast').textContent=t;$('toast').classList.remove('hidden');setTimeout(()=>$('toast').classList.add('hidden'),2400)}
+function readDB(){try{return JSON.parse(localStorage.getItem(DB)||'{}')}catch{return {}}}
+function persist(){let db=readDB();db[current]=data;localStorage.setItem(DB,JSON.stringify(db))}
+async function hash(t){let b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+
+$('toggleAuth').onclick=e=>{e.preventDefault();mode=mode==='register'?'login':'register';$('authTitle').textContent=mode==='register'?'Crea tu perfil':'Inicia sesión';$('authSubmit').textContent=mode==='register'?'Crear perfil':'Entrar';$('toggleAuth').textContent=mode==='register'?'¿Ya tienes perfil? Inicia sesión':'¿Eres nuevo? Crea un perfil'};
+
+$('authForm').onsubmit=async e=>{
+ e.preventDefault();
+ let name=$('username').value.trim(),pass=$('password').value;
+ if(!/^[\p{L}\p{N}_-]{3,24}$/u.test(name))return toast('Usuario: 3 a 24 caracteres');
+ if(pass.length<6)return toast('Contraseña demasiado corta');
+ let db=readDB(),key=name.toLowerCase(),digest=await hash(pass);
+ if(mode==='register'){
+  if(db[key])return toast('Ese usuario ya existe');
+  db[key]={name,hash:digest,workouts:[],skills:{},theme:'green',personality:'equilibrada',customStyle:'',history:[]};
+  localStorage.setItem(DB,JSON.stringify(db));
+ }else if(!db[key]||db[key].hash!==digest)return toast('Usuario o contraseña incorrectos');
+ openProfile(key);
 };
-async function sendAI(text,action='chat'){if(!text.trim()||$('aiSend').disabled)return;const c=aiConversation();const userText=action==='chat'?text:(actionPrompts[action]+'\n\nMi mensaje adicional: '+text);if(c.messages.length===0)c.title=(text||action).slice(0,46);c.messages.push({role:'user',content:userText});c.updatedAt=new Date().toISOString();persist();renderAIChat();$('aiSend').disabled=true;$('aiSend').textContent='Pensando…';const loading=document.createElement('div');loading.className='ai-message assistant';loading.textContent='CALIX AI está preparando una respuesta…';$('aiChat').append(loading);try{const messages=c.messages.slice(-12).map(m=>({role:m.role,content:m.content}));const res=await fetch(AI_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages,context:aiContext()})});const payload=await res.json();if(!res.ok)throw new Error(payload.error||'No se pudo conectar con Groq');c.messages.push({role:'assistant',content:payload.reply});c.updatedAt=new Date().toISOString();persist()}catch(err){c.messages.push({role:'assistant',content:'No pude obtener respuesta: '+err.message+'. Revisa que el servidor esté iniciado y que la API Key esté configurada en el servidor.'});persist()}finally{$('aiSend').disabled=false;$('aiSend').textContent='Enviar ↗';renderAIChat();renderAIHistory()}}
-$('aiForm').onsubmit=e=>{e.preventDefault();const t=$('aiInput').value.trim();if(!t)return;$('aiInput').value='';sendAI(t)};
-document.querySelectorAll('[data-action]').forEach(b=>b.onclick=()=>{const a=b.dataset.action;sendAI('Ayúdame con esta función.',a)});
-$('clearAI').onclick=()=>{activeAIConversation=null;renderAIChat();$('aiInput').focus()};
-$('aiPersonality').onchange=e=>{data.aiPersonality=e.target.value;persist();toast('Personalidad actualizada')};
-$('aiCustom').onchange=e=>{data.aiCustom=e.target.value.trim().slice(0,240);persist();toast('Estilo personalizado guardado')};
 
-const existing=sessionStorage.getItem(SESSION);if(existing&&readDB()[existing]){current=existing;loadUser();$('auth').classList.add('hidden');$('app').classList.remove('hidden');$('nav').classList.remove('hidden');render()}
+function openProfile(key){
+ current=key;data=readDB()[key];sessionStorage.setItem(SESSION,key);
+ $('auth').classList.add('hidden');$('app').classList.remove('hidden');$('nav').classList.remove('hidden');
+ $('helloName').textContent=data.name;$('userPill').textContent=data.name;
+ $('theme').value=data.theme||'green';document.body.dataset.theme=data.theme||'green';
+ $('personality').value=data.personality||'equilibrada';$('customStyle').value=data.customStyle||'';
+ render();checkAI();
+}
+function render(){
+ let w=data.workouts||[],total=w.reduce((a,x)=>a+x.reps*x.sets,0);
+ $('sessionsStat').textContent=w.length;$('repsStat').textContent=total;
+ $('recordStat').textContent=w.length?Math.max(...w.map(x=>x.reps)):0;
+ $('pSessions').textContent=w.length;$('pReps').textContent=total;
+ let html=w.slice().reverse().map(x=>`<div class="item"><b>${esc(x.exercise)}</b><br>${x.reps} × ${x.sets} · ${esc(x.date)}</div>`).join('')||'<p>Aún no hay registros.</p>';
+ $('workoutList').innerHTML=html;$('progressList').innerHTML=html;
+ $('skillsList').innerHTML=Object.entries(data.skills||{}).map(([k,v])=>`<div class="item"><b>${esc(k)}</b><br>${esc(v)}</div>`).join('')||'<p>Agrega tu primera habilidad.</p>';
+ $('aiHistoryList').innerHTML=(data.history||[]).slice().reverse().map((h,i)=>`<div class="item">${esc(h.title||'Conversación')} <button data-history="${i}">Abrir</button></div>`).join('')||'<p>No hay conversaciones guardadas.</p>';
+}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>go(b.dataset.page));
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+function go(id){
+ document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));
+ document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+ if(id==='ai')checkAI();
+}
+
+$('workoutForm').onsubmit=e=>{
+ e.preventDefault();
+ data.workouts=data.workouts||[];
+ data.workouts.push({exercise:$('exercise').value,reps:Number($('reps').value),sets:Number($('sets').value),date:new Date().toLocaleDateString('es-MX')});
+ persist();render();e.target.reset();$('sets').value=3;toast('Sesión guardada');
+};
+$('saveSkill').onclick=()=>{
+ let k=$('skillName').value,v=$('skillValue').value.trim();
+ if(!v)return toast('Escribe tu avance');
+ data.skills=data.skills||{};data.skills[k]=v;persist();render();$('skillValue').value='';toast('Habilidad guardada');
+};
+$('theme').onchange=()=>{document.body.dataset.theme=$('theme').value};
+$('saveSettings').onclick=()=>{
+ data.theme=$('theme').value;data.personality=$('personality').value;data.customStyle=$('customStyle').value.trim();persist();toast('Configuración guardada');
+};
+$('logoutBtn').onclick=()=>{sessionStorage.removeItem(SESSION);location.reload()};
+
+$('exportBtn').onclick=()=>{
+ let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');
+ a.href=URL.createObjectURL(blob);a.download='CALIX-respaldo.json';a.click();URL.revokeObjectURL(a.href);
+};
+$('importFile').onchange=async e=>{
+ try{
+  let f=e.target.files[0];if(!f)return;
+  let obj=JSON.parse(await f.text());
+  if(!obj||!Array.isArray(obj.workouts)||typeof obj.skills!=='object')throw Error();
+  data={...data,...obj};persist();render();toast('Respaldo importado');
+ }catch{toast('Archivo de respaldo no válido')}
+ e.target.value='';
+};
+
+function addMessage(role,content){
+ messages.push({role,content});
+ let div=document.createElement('div');div.className='message '+(role==='user'?'user':'ai');
+ div.textContent=(role==='user'?'TÚ\n':'CALIX AI\n')+content;
+ $('aiChat').appendChild(div);$('aiChat').scrollTop=$('aiChat').scrollHeight;
+}
+async function checkAI(){
+ try{
+  let r=await fetch('/api/health'),j=await r.json();
+  $('aiStatus').textContent=j.configured?'● CONECTADO':'● FALTA API KEY';
+ }catch{$('aiStatus').textContent='● SIN CONEXIÓN'}
+}
+async function askAI(text){
+ if(!text.trim())return;
+ addMessage('user',text);$('aiInput').value='';$('aiSend').disabled=true;$('aiSend').textContent='Pensando...';
+ try{
+  let r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+   messages:messages.slice(-12),
+   context:{
+    personality:data.personality||'equilibrada',
+    customStyle:data.customStyle||'',
+    profile:{name:data.name,workouts:(data.workouts||[]).slice(-30),skills:data.skills||{}}
+   }
+  })});
+  let j=await r.json();
+  if(!r.ok)throw Error(j.error||'Error de conexión');
+  addMessage('assistant',j.reply);
+ }catch(e){addMessage('assistant','No pude conectarme: '+e.message)}
+ finally{$('aiSend').disabled=false;$('aiSend').textContent='Enviar ↗'}
+}
+$('aiForm').onsubmit=e=>{e.preventDefault();askAI($('aiInput').value)};
+$('aiActions').onclick=e=>{
+ let b=e.target.closest('[data-action]');if(!b)return;
+ const prompts={
+  routine:'Ayúdame a organizar una sesión sencilla y equilibrada, adecuada para mi nivel. Incluye calentamiento, descansos y técnica.',
+  progress:'Analiza mis registros de entrenamiento. Señala avances y aspectos que puedo trabajar sin compararme con otras personas.',
+  coach:'Dame un consejo práctico y seguro para mejorar mi técnica.',
+  skills:'Ayúdame a revisar mis habilidades y elegir progresiones apropiadas y seguras.',
+  recovery:'Explícame cómo organizar descanso y recuperación después de entrenar.',
+  recommend:'Recomiéndame ejercicios básicos según mis registros y nivel, priorizando técnica y seguridad.'
+ };
+ askAI(prompts[b.dataset.action]);
+};
+$('clearAI').onclick=()=>{messages=[];$('aiChat').innerHTML='<p>Conversación nueva. ¿Qué quieres trabajar?</p>'};
+$('aiHistoryList').onclick=e=>{
+ let b=e.target.closest('[data-history]');if(!b)return;
+ let h=(data.history||[]).slice().reverse()[Number(b.dataset.history)];
+ if(h){messages=h.messages||[];$('aiChat').innerHTML='';messages.forEach(m=>addMessage(m.role,m.content));go('ai')}
+};
+window.addEventListener('beforeunload',()=>{
+ if(current&&messages.length){
+  data.history=data.history||[];
+  data.history.push({title:messages.find(m=>m.role==='user')?.content?.slice(0,35)||'Conversación',messages:messages.slice(-20)});
+  data.history=data.history.slice(-20);persist();
+ }
+});
+let saved=sessionStorage.getItem(SESSION);
+if(saved&&readDB()[saved])openProfile(saved);
 </script>
-</body></html>
+</body>
+    </html>
+     
